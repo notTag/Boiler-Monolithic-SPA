@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/* Enable class-based dark mode (toggled on <html> by useTheme). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Self-contained theme tokens — no private theme package dependency. */
+@theme {
+  --color-brand-50: oklch(0.97 0.02 256);
+  --color-brand-100: oklch(0.93 0.04 256);
+  --color-brand-200: oklch(0.86 0.07 256);
+  --color-brand-300: oklch(0.78 0.11 256);
+  --color-brand-400: oklch(0.68 0.15 256);
+  --color-brand-500: oklch(0.6 0.18 256);
+  --color-brand-600: oklch(0.52 0.18 256);
+  --color-brand-700: oklch(0.44 0.15 256);
+  --color-brand-800: oklch(0.37 0.12 256);
+  --color-brand-900: oklch(0.3 0.08 256);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
+}
+
+/* Smooth theme transition (paired with the no-flash guard in index.html). */
+html,
+body {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
